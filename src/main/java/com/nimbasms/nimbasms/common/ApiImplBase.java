@@ -30,7 +30,7 @@ public abstract class ApiImplBase<T> extends ApiBase {
     }
 
     public <T extends ApiResponse> T list() throws IOException {
-        T response = (T) this.requestMessage(BASE_URL.concat(getUri().getPath()), null, getClassType());
+        T response = (T) this.requestMessage(getBaseUrl().concat(getUri().getPath()), null, getClassType());
         if (Objects.nonNull(response)) {
             this.next = response.getNext();
             this.previous = response.getPrevious();
@@ -41,7 +41,7 @@ public abstract class ApiImplBase<T> extends ApiBase {
 
     public  <T extends ApiResponse>  T list(Integer limit, Integer offset) throws IOException {
         T response = (T) this.requestMessage(
-                BASE_URL.concat(getUri().getPath()),
+                getBaseUrl().concat(getUri().getPath()),
                 createPaginationQueryParams(limit, offset),
                 getClassType());
         if (Objects.nonNull(response)) {
