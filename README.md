@@ -3,7 +3,7 @@
 <div align="center">
 
 [![JitPack](https://jitpack.io/v/nimbasms/nimbasms-java.svg)](https://jitpack.io/#nimbasms/nimbasms-java)
-[![Java](https://img.shields.io/badge/Java-11+-orange.svg)](https://www.oracle.com/java/)
+[![Java](https://img.shields.io/badge/Java-25+-orange.svg)](https://www.oracle.com/java/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 **Official Java SDK for the Nimba SMS API**
@@ -67,7 +67,7 @@
 
 Before you begin, ensure you have the following:
 
-- **Java**: JDK 11 or higher
+- **Java**: JDK 25 or higher
 - **Build Tool**: Maven or Gradle
 - **Nimba SMS Account**: Active subscription via [Nimba SMS Partner Portal](https://www.nimbasms.com)
 - **API Credentials**: `ACCOUNT_SID` and `AUTH_TOKEN` (obtain from your dashboard)
