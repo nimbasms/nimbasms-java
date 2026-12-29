@@ -46,10 +46,14 @@ public class ApiBase {
     }
 
 
+    protected String getBaseUrl() {
+        return nimbaSMSClient.getBaseUrl();
+    }
+
     protected <T> T executeGet(UriType uriType, List<String> pathParams, Class<T> clazz) throws IOException {
         Request request = new Request.Builder()
                 .headers(createAuthHeaders(nimbaSMSClient.getToken()))
-                .url(buildUrl(BASE_URL.concat(uriType.getPath()), null, pathParams))
+                .url(buildUrl(getBaseUrl().concat(uriType.getPath()), null, pathParams))
                 .build();
 
         return fetchResponse(request, clazz);
@@ -59,7 +63,7 @@ public class ApiBase {
 
         Request request = new Request.Builder()
                 .headers(createAuthHeaders(nimbaSMSClient.getToken()))
-                .url(BASE_URL.concat(uriType.getPath()))
+                .url(getBaseUrl().concat(uriType.getPath()))
                 .post(create(MediaType.get(CONTENT_TYPE), convertObjectToJsonString(object)))
                 .build();
 
