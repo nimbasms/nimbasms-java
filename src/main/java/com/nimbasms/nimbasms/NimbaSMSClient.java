@@ -11,7 +11,10 @@ import okhttp3.Credentials;
 
 @Getter
 public class NimbaSMSClient {
+    public static final String DEFAULT_BASE_URL = "https://api.nimbasms.com/v1/";
+
     private final String token;
+    private final String baseUrl;
 
     private final Account account;
     private final Contact contact;
@@ -19,7 +22,13 @@ public class NimbaSMSClient {
     private final SenderName senderName;
     private final Message message;
     private final Purchase purchase;
+
     public NimbaSMSClient(String serviceId, String secretToken) {
+        this(serviceId, secretToken, DEFAULT_BASE_URL);
+    }
+
+    public NimbaSMSClient(String serviceId, String secretToken, String baseUrl) {
+        this.baseUrl = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
         token = Credentials.basic(serviceId, secretToken);
         account = new Account(this);
         contact = new Contact(this);
